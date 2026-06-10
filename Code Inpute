@@ -1,0 +1,31 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+df = pd.read_excel("C:/Users/HP/OneDrive/Task1/Task 4/Task 5/Dataset.xlsx")
+
+# Clean column names
+df.columns = df.columns.str.strip()
+
+print("Columns:", df.columns)
+
+# -------- COUNTS --------
+time_counts = df["time"].value_counts()
+weather_counts = df["weather"].value_counts()
+location_counts = df["location"].value_counts()
+
+print("\nTime:\n", time_counts)
+print("\nWeather:\n", weather_counts)
+print("\nLocation:\n", location_counts)
+
+
+
+
+# -------- HOTSPOTS (LOCATION PIE CHART) --------
+plt.figure()
+plt.pie(location_counts, labels=location_counts.index, autopct='%1.1f%%')
+
+plt.title("Accident Hotspots (Location)")
+
+plt.savefig("location_chart.png")
+plt.show()
